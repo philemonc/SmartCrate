@@ -10,8 +10,8 @@
 <html>
 <head>
 	<title>Adminstrator</title>
-	<link rel="stylesheet" type="text.css" href="css/bootstrap.css">
-	<link rel="stylesheet" type="text.css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
 	<link rel="stylesheet" type="text/css" href="css/biddingpage.css">
 	<link rel="stylesheet" type="text/css" href="css/login.css">
 	<style>
@@ -73,7 +73,7 @@
 			}
 			
 			echo '<form id="edituser-form" action="processbid.php" method="post" role="form" style="display: block;">';
-			while ($row = pg_fetch_assoc($result)) {
+			while (isset($result) && $result && $row = pg_fetch_assoc($result)) {
 				echo '<tr data-status="'.$row["type"].'">
 					<td>
 						<input name="checkbox1[]" type="checkbox" value="'.$row["email"].'">
@@ -85,7 +85,7 @@
 						'.$row["email"].'
 					</td>';
 			}
-			pg_free_result($result);
+			free_result($result);
 		?>
 				</table>
 			</div>
@@ -99,7 +99,7 @@
 				</div>
 		</form> <!-- End of Form -->
 		<?php
-	        $query = "SELECT itemname, pickuplocation, returnlocation FROM item"; 
+	        $query = "SELECT itemid, itemname, pickuplocation, returnlocation FROM item"; 
 	        //$dbconn->prepare($query);
 	        $result = pg_query($query); 
 			$i = 0;
@@ -139,7 +139,7 @@
 						'.$row["returnlocation"].'
 					</td>';
 			}
-			pg_free_result($result);
+			free_result($result);
 				echo '</tbody></table>';
 		?>
 		<div class="form-group">
@@ -161,8 +161,8 @@
 			$userd = pg_result($user, 0);
 			echo '<h3>USERS</h3>';
 			echo '<h2>' . $userd . '</h2>';
-			pg_free_result($user);
-			pg_free_result($userd);
+			free_result($user);
+			free_result($userd);
 			?>
 			</div>
 		</div>
@@ -174,8 +174,8 @@
 			$itemd = pg_result($item, 0);
 			echo '<h3>Total Items</h3>';
 			echo '<h2>' . $itemd . '</h2>';
-			pg_free_result($item);
-			pg_free_result($itemd);
+			free_result($item);
+			free_result($itemd);
 			?>
 			</div>
 		</div>
@@ -187,8 +187,8 @@
 			$loand = pg_result($loan, 0);
 			echo '<h3>Transactions</h3>';
 			echo '<h2>' . $loand . '</h2>';
-			pg_free_result($loan);
-			pg_free_result($loand);
+			free_result($loan);
+			free_result($loand);
 			?>
 			</div>
 		</div>

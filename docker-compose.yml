@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shareapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-smartcrate}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Run in alphabetical order on first start only (when the volume is empty).
+      - ./ProjectDDL.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./docker/db/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shareapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: shareapp
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-smartcrate}
+    ports:
+      - "${APP_PORT:-8080}:80"
+
+volumes:
+  db-data:

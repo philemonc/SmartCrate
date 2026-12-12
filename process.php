@@ -31,8 +31,8 @@ if(isset($_POST['login-submit'])) {
      echo '<div class="alert alert-danger"><strong>Invalid User</strong></div>';
    	 //echo '<body><button type="button" class="btn btn-link" action="index.php">Return to Login</button></body></html>';
  	}
- 	pg_free_result($result);
- 	pg_free_result($rst);
+ 	free_result($result);
+ 	free_result($rst);
 }
 
 //register user
@@ -81,16 +81,16 @@ if(isset($_POST['register-submit'])) {
 				<strong>The email is already in use</strong>
 			</div>';
 	}
-	pg_free_result($rresult);
-	pg_free_result($rquery);
+	free_result($rresult);
+	free_result($rquery);
 
 	if ($password == $confirmpassword) {
 		if (isset($_POST['adminflag'])) {
 		$result = pg_query("INSERT INTO member VALUES('$username', '$email', '$password', '$address', '$contact', '".$_POST['adminflag']."')");
-		pg_free_result($result);
+		free_result($result);
 		} else {
 		$result = pg_query("INSERT INTO member VALUES('$username', '$email', '$password', '$address', '$contact', '0')");
-		pg_free_result($result);
+		free_result($result);
 		}
 	} 
 }

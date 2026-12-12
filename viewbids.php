@@ -222,10 +222,10 @@
 			}
 			echo '</tbody></table>';
         
-			pg_free_result($result);
-			pg_free_result($result_books);
-			pg_free_result($result_furnitures);
-			pg_free_result($result_appliances);
+			free_result($result);
+			free_result($result_books);
+			free_result($result_furnitures);
+			free_result($result_appliances);
 			
 		?>
 		</form> <!-- End of Form -->

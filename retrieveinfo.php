@@ -86,7 +86,7 @@
 					  ';
 				echo '</tr>';
 			}
-			pg_free_result($result);
+			free_result($result);
 			echo '</tbody></table>';
 	?>
 	<div class="text-left">

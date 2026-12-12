@@ -1,4 +1,4 @@
-﻿CREATE TABLE member (
+CREATE TABLE member (
 name VARCHAR (64) NOT NULL,
 email VARCHAR(256) PRIMARY KEY,
 password VARCHAR(16) NOT NULL,

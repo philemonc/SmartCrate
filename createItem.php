@@ -10,8 +10,8 @@
 <html>
 <head>
 	<title>Create Item</title>
-	<link rel="stylesheet" type="text.css" href="css/bootstrap.css">
-	<link rel="stylesheet" type="text.css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
 	<style>
 		h1 {color: #6495ed;
 			font-family: Segoe UI Light;

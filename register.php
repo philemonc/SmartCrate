@@ -10,8 +10,8 @@
 <html>
 <head>
 	<title>Profile</title>
-	<link rel="stylesheet" type="text.css" href="css/bootstrap.css">
-	<link rel="stylesheet" type="text.css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
 	<style>
 		h2 {color: #6495ed;
 			font-family: Segoe UI Light;
@@ -117,13 +117,13 @@
 						<strong>The email is already in use</strong>
 					</div>';
 			}
-			pg_free_result($rresult);
-			pg_free_result($rquery);
+			free_result($rresult);
+			free_result($rquery);
 
 			if ($password == $confirmpassword) {
 				$uquery = "INSERT INTO member VALUES ('$username', '$email', '$password', '$address', '$contact', '$admin')";
 				$result = pg_query($uquery);
-				pg_free_result($result);
+				free_result($result);
 			}
 		}
 		pg_close($dbconn);	

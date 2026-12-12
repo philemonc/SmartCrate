@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+.vscode
+.claude
+Dockerfile
+docker-compose.yml
+docker/db/
+docs/
+README.md
+ProjectDDL.sql
+*.md

@@ -89,7 +89,7 @@
 				echo '<h4 class="title">'.$row["itemname"].'<span class="pull-right tools">(Tools)</span></h4>';
 				echo '<p class="summary">'.$row["description"].'</p></div></div></td></tr>';
 			}
-			pg_free_result($result);
+			free_result($result);
 			echo '</tbody></table>';
 		
 		} else { 
@@ -239,10 +239,10 @@
 			echo '</tbody></table>';
 
         
-			pg_free_result($result);
-			pg_free_result($result_books);
-			pg_free_result($result_furnitures);
-			pg_free_result($result_appliances);
+			free_result($result);
+			free_result($result_books);
+			free_result($result_furnitures);
+			free_result($result_appliances);
 		}
 		pg_close($dbconn);
 		?>

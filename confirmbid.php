@@ -59,14 +59,13 @@
 										<td>
 											<div class="media">
 												<a href="#" class="pull-left">
-													<img src="https://s3.amazonaws.com/uifaces/faces/twitter/fffabs/128.jpg" class="media-photo">
 												</a>';	
 					echo '<div class="media-body"><span class="media-meta pull-right">'.$row["availabledate"].'</span>';
 					echo '<h4 class="title">'.$row["itemname"].'<span class="pull-right '.$row["type"].'">('.$row["type"].')</span></h4>';
 					echo '<p class="summary">'.$row["description"].'</p></div></div></td></tr>';	
 				}
 			}
-			pg_free_result($result);
+			free_result($result);
 			echo '</tbody></table>';
 			
 		?>

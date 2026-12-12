@@ -2,8 +2,8 @@
 <html>
 <head>
 	<title>Edit Item</title>
-	<link rel="stylesheet" type="text.css" href="css/bootstrap.css">
-	<link rel="stylesheet" type="text.css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
 	<style>
 		h2 {color: #6495ed;
 			font-family: Segoe UI Light;
@@ -14,7 +14,7 @@
 	<?php
 		session_start();
 		$itemid = $_SESSION['checkedboxes2'];
-		var_dump($itemid);
+		if (is_array($itemid)) { $itemid = reset($itemid); }
 		include_once 'includes/dbconnect.php';
 		$dbconn = pg_connect($connection) or die('Could not connect: ' . pg_last_error());
 		
@@ -89,7 +89,7 @@
 
 			$uquery = "Update item SET itemname='$username', pickuplocation='$password', returnlocation='$address' WHERE itemid='$itemid'";
 			$result = pg_query($uquery);
-			pg_free_result($result);
+			free_result($result);
 		}
 		
 		if (isset($_POST['itemDelete'])) {
